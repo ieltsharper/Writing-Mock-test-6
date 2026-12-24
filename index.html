@@ -524,6 +524,7 @@
 @font-face{font-family:"IHArrow";src:local("Segoe UI Symbol"),local("Segoe UI"),local("Helvetica Neue"),local("Arial"),local("Roboto"),local("Noto Sans"),local("DejaVu Sans");unicode-range:U+2190-2192;size-adjust:170%}
 .topbar-link,.ih-link,.portal-link,.act.nav,.nav-btn{font-family:"IHArrow",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 </style>
+<script src="/portal/ih-mail.js"></script>
 </head>
 <body>
     <!-- ==================== STUDENT NAME MODAL ==================== -->
@@ -638,7 +639,6 @@
         // ============================================
         const CONFIG = {
             teacherEmail: 'htkhanhlinh.teaching@gmail.com',
-            web3formsKey: '1eacce8a-8493-4026-8cfc-f1db290586ed',  // Get from https://web3forms.com
             testNumber: 'Writing Mock Test 6',
             totalTimeMinutes: 60,
             warningTimeMinutes: 5
@@ -1093,17 +1093,11 @@
         }
 
         async function sendEmailSubmission() {
-            if (CONFIG.web3formsKey === 'YOUR_ACCESS_KEY_HERE') {
-                alert('ERROR: Web3Forms key not configured!\n\nGet your free key at: https://web3forms.com\n\nThen edit line 482 of this HTML file.');
-                return;
-            }
-            
             const task1Words = getWordCount(answers.task1);
             const task2Words = getWordCount(answers.task2);
             const timeUsed = CONFIG.totalTimeMinutes - Math.floor(totalSeconds / 60);
             
             const formData = new FormData();
-            formData.append('access_key', CONFIG.web3formsKey);
             formData.append('subject', `IELTS Writing Test - ${studentName} - ${CONFIG.testNumber}`);
             formData.append('from_name', 'IELTS Test Platform');
             formData.append('email', studentEmail);
@@ -1139,7 +1133,7 @@ ${answers.task2}
             `);
             
             try {
-                const response = await fetch('https://api.web3forms.com/submit', {
+                const response = await ihMail({
                     method: 'POST',
                     body: formData
                 });
